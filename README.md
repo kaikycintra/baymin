@@ -4,7 +4,7 @@
 
 Baymin helps astronauts check on their own health, work through symptoms step by step, and tell the onboard medical officer and the flight surgeon on Earth what happened, even when the link home is slow or down.
 
-Built for the NASA Space Apps Challenge. [TODO: add the challenge name, team name and links to the demo video and live demo.]
+Built for the NASA Space Apps Challenge
 
 > **Prototype, not a medical device.** Everything in this repository is a demonstration. The crew, readings, alerts and inventory are fictional. The symptom flows and the medications named in them have **not** been reviewed by a clinician and are not medical advice. See [Limitations and safety](#limitations-and-safety).
 
@@ -184,26 +184,6 @@ The demo shows the system working end to end, for a **fictional mission**: **Art
 
 Other things to try: change the **simulated date** or run the clock at **60×** or **600×**, switch the **crew context** between the Mars base and the rover, and press **Reset simulation** to start over.
 
-## Running it locally
-
-**Requirements:** Node.js 20 or newer. Python 3.10 or newer for the backend. [TODO: confirm versions.]
-
-**Front end** (`frontend/`):
-
-```bash
-cd frontend
-npm install
-npm run dev
-```
-
-Then open the URL the command prints (usually `http://localhost:5173`).
-
-**Back end** (FastAPI): [TODO: add the folder name and the exact commands, for example creating a virtual environment, installing requirements, and starting the server with `uvicorn`.]
-
-The front end calls the API with **relative URLs** (`/api/v1/remedies`), so during development the API must be reachable on the same origin, for example through a Vite dev-server proxy. [TODO: confirm how this is configured in `vite.config.ts`.]
-
-Without the backend, everything in the demo still works except the remedy inventory and the remedy storage view, which show *"Inventory is unavailable. Check the onboard server connection."*
-
 ## What is in the demo
 
 ### Routes
@@ -295,7 +275,7 @@ flowchart LR
 
 ## The FastAPI onboard server
 
-The front end consumes these endpoints. [TODO: verify against the backend code, which this section was written from the client side.]
+The front end consumes these endpoints.
 
 **`GET /api/v1/remedies`** returns:
 
@@ -361,34 +341,6 @@ export const example: FlowGraph = {
 
 Then call `assertValidGraphs()` (for example in a test or once in development). It catches missing targets, dead ends, unreachable nodes and unmarked cycles. A deliberate loop back to an earlier step is allowed by listing the answer in `loopEdges`.
 
-## Project structure
-
-```
-baymin/
-├── frontend/                       React Router (framework mode) app
-│   ├── app/
-│   │   ├── routes.ts               "/" landing, "/demo" simulation
-│   │   ├── routes/                 landing.tsx, demo.tsx
-│   │   ├── demo-types.ts           props shared by the role pages
-│   │   ├── components/             remedy-inventory.tsx (calls FastAPI)
-│   │   ├── demo/
-│   │   │   ├── pages.ts            where AstronautPage, CmoPage, SurgeonPage are imported from
-│   │   │   ├── components/         ActorScreen, BaseConsole, DemoHeader, SensorPanel, PhoneFrame,
-│   │   │   │                       ViewportFrame, ReportInbox, MyReports, RemedyStorage, Co2Chart
-│   │   │   ├── history/            health history: component, indicators, seed data, store
-│   │   │   ├── sim/                the simulation: types, reducer, context, clock formatting,
-│   │   │   │                       report and reply selectors, storage clearing
-│   │   │   └── demo.css            landing and simulation styles
-│   │   └── medical-flow/           decision-support module
-│   │       ├── engine/             pure logic: flow engine, validator, search
-│   │       ├── data/               the three demo flows
-│   │       ├── components/         question, action, outcome and report screens
-│   │       └── report/             report builder and offline outbox
-│   └── public/                     baymin-logo.png
-└── backend/                        FastAPI onboard server [TODO: confirm folder name]
-```
-
----
 
 ## Built with
 
@@ -406,43 +358,3 @@ baymin/
 **Hardware:**
 - **The demo needs none.** The wearable and the sensors are simulated.
 - **The proposed system would use** a wearable such as an Apple Watch, cabin and rover environmental sensors (CO₂, temperature), an onboard server, and crew phones or tablets.
-
-**Reference material:** NASA Human Research Program risk pages and Integrated Medical Model documentation (below).
-
----
-
-## Limitations and safety
-
-- **Not a medical device and not medical advice.** The flows have not been reviewed by a clinician. The medications and doses mentioned in them are placeholders from the team's own draft flowcharts, translated from Portuguese, and must be clinically reviewed before any use.
-- **Reference ranges and alert thresholds are demo values,** not clinical limits.
-- **All data is fictional.** The mission, crew, readings, history and inventory are made up. Other crew members' live vitals on the base console are static demo data.
-- **The system is simulated, not distributed.** The apps share one browser session. There is no real device-to-device networking, no authentication, and no encryption.
-- **No Earth–Mars light delay is simulated.** The flight surgeon's replies arrive instantly.
-- **No AI is included.** Keyword search stands in for the proposed AI front door.
-- **Browser storage:** the journal and voice recordings live in the browser's `localStorage` and are not sent anywhere. Clearing browser data removes them.
-- **Not visually or clinically validated with real users.** Layout and usability have not been tested with astronauts, clinicians or flight surgeons.
-
-## Roadmap
-
-**Next, for the demo**
-- Wire the reaction-time test into the health history.
-- Simulate Earth–Mars light delay for flight surgeon replies.
-- Log inventory changes in the event log.
-- Add automated tests for the engine and the simulation.
-
-**Toward the proposed system**
-- Clinician review of the flows, and a way to mark each flow *reviewed* with a named reviewer and date.
-- A much larger library of flows, including space-specific conditions, authored from published references.
-- The AI language front door, with the graph still making every decision.
-- Real wearable and sensor integration.
-- A real onboard server with persistence, authentication and encryption.
-- Native mobile apps, and testing with real users.
-
-## References and credits
-
-- NASA Human Research Program, *Risks of Human Spaceflight*: <https://www.nasa.gov/hrp/risks/>
-- NASA, *Integrated Medical Model Documentation*: <https://www.nasa.gov/integrated-medical-model-documentation/>
-
-Team: [TODO: names and roles]
-
-License: [TODO: choose a license]
